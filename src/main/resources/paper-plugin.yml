@@ -1,0 +1,15 @@
+name: rPay
+version: "4.1.0"
+description: "rPay - pay players with dialogs"
+authors:
+  - drfrozen
+main: p.PayPlugin
+api-version: "1.21.8"
+dependencies:
+  server:
+    Vault:
+      load: BEFORE
+      required: false
+    Essentials:
+      load: BEFORE
+      required: false
