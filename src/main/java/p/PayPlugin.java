@@ -275,14 +275,18 @@ public class PayPlugin extends JavaPlugin implements Listener {
             buttons.add(btn(label, "pay:t_" + en.getKey()));
         }
 
-        ActionButton addBtn = btn(mm("<gray>+ " + sc("add player to list") + "</gray>"), "pay:addp");
+        // add button is the last cell of the grid
+        buttons.add(btn(mm("<gray>+ " + sc("add player to list") + "</gray>"), "pay:addp"));
+
+        // bottom button = Close. No action, so it just closes the dialog (and Esc uses it too)
+        ActionButton closeBtn = ActionButton.builder(mm("<white>" + sc("close") + "</white>")).build();
 
         Dialog d = Dialog.create(f -> f.empty()
                 .base(DialogBase.builder(mm("<white>" + sc("pay") + "</white>"))
                         .canCloseWithEscape(true)
                         .body(List.of(DialogBody.plainMessage(mm("<gray>" + sc("click a player to pay") + "</gray>"))))
                         .build())
-                .type(DialogType.multiAction(buttons, addBtn, 2)));
+                .type(DialogType.multiAction(buttons, closeBtn, 2)));
         p.showDialog(d);
     }
 
